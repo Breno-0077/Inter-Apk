@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="br.com.interunited.pantu" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>Vença o Pantu</name>
+    <description>Jogo de pênaltis do Inter United FC.</description>
+    <author email="contato@interunited.com.br" href="https://www.instagram.com/interunited25">Inter United FC</author>
+    <content src="index.html" />
+    <access origin="*" />
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+    <preference name="Orientation" value="portrait" />
+    <preference name="Fullscreen" value="true" />
+    <preference name="BackgroundColor" value="0xff02040b" />
+    <preference name="DisallowOverscroll" value="true" />
+    <platform name="android">
+        <preference name="android-minSdkVersion" value="24" />
+        <icon density="mdpi" src="res/icon/mdpi.png" />
+        <icon density="hdpi" src="res/icon/hdpi.png" />
+        <icon density="xhdpi" src="res/icon/xhdpi.png" />
+        <icon density="xxhdpi" src="res/icon/xxhdpi.png" />
+        <icon density="xxxhdpi" src="res/icon/xxxhdpi.png" />
+    </platform>
+</widget>

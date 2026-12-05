@@ -1,0 +1,57 @@
+VENÇA O PANTU - COMO TRANSFORMAR EM APP
+=======================================
+
+Há dois caminhos. Pode fazer os dois.
+
+------------------------------------------------------------
+CAMINHO 1: APP INSTALAVEL (PWA)  -  pasta "app-instalavel"
+------------------------------------------------------------
+Arquivos: jogo.html, manifest.webmanifest, sw.js e 3 ícones (icon-*.png).
+
+1) Suba TODOS esses arquivos, juntos, na mesma pasta de uma hospedagem
+   com https (Netlify, Cloudflare Pages ou GitHub Pages).
+   Eles precisam ficar lado a lado, com esses mesmos nomes.
+2) No celular ANDROID, abra no Chrome o endereço do jogo.html.
+   Toque nos 3 pontinhos > "Instalar app" (ou "Adicionar à tela inicial").
+   O jogo vira um ícone com o escudo e abre em tela cheia, como um app.
+3) No IPHONE, abra no Safari > botão de compartilhar > "Adicionar à
+   Tela de Início".
+4) Depois de aberto uma vez com internet, o jogo funciona também sem
+   internet (a artilharia compartilhada, quando ligada, precisa de internet).
+
+PARA ATUALIZAR: troque o jogo.html na hospedagem e, no arquivo sw.js,
+mude a primeira linha de  const V='pantu-v1';  para  'pantu-v2'  (v3, v4...).
+Assim os celulares baixam a versão nova.
+
+------------------------------------------------------------
+CAMINHO 2: ARQUIVO .APK  -  pasta "projeto-apk"
+------------------------------------------------------------
+O GitHub gera o .apk sozinho, de graça, a partir desta pasta.
+
+1) Crie uma conta gratuita em github.com e um repositório novo
+   (botão "New"). Pode ser privado.
+2) Suba o CONTEÚDO da pasta "projeto-apk" para o repositório, mantendo
+   a estrutura (www, res, config.xml, package.json e a pasta .github).
+   Dica: faça pelo computador, em "Add file > Upload files", arrastando
+   tudo. A pasta .github tem ponto no começo e às vezes é ignorada no
+   celular. Se faltar, em "Add file > Create new file" crie o arquivo
+   .github/workflows/build-apk.yml e cole o conteúdo do arquivo de mesmo nome.
+3) Abra a aba "Actions" do repositório, escolha "Gerar APK" e clique em
+   "Run workflow". Espere uns 5 a 10 minutos.
+4) Quando terminar, abra a execução (marca verde), role até "Artifacts"
+   e baixe "venca-o-pantu-apk". Descompacte: dentro está o .apk.
+5) No celular Android, abra o .apk. Se pedir, libere "instalar apps de
+   fontes desconhecidas" para o navegador ou gerenciador de arquivos usado.
+
+PARA ATUALIZAR O JOGO: troque o arquivo www/index.html pelo novo jogo.html
+(com o nome index.html), faça o commit e rode o "Gerar APK" de novo.
+
+OBSERVAÇÕES
+- O .apk gerado é de teste ("debug"): instala direto no celular, mas
+  NÃO serve para publicar na Play Store. Publicar exige conta de
+  desenvolvedor paga e um arquivo de outro formato (AAB, com assinatura).
+- Esse caminho não foi testado de ponta a ponta (não há Android SDK
+  onde preparei). Se o GitHub mostrar erro vermelho, abra o log do passo
+  que falhou e me mande o texto do erro, que eu ajusto.
+- As músicas estão dentro do jogo; o som só começa depois do primeiro
+  toque na tela, por regra dos celulares.
